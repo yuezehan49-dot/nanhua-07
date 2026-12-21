@@ -1,26 +1,38 @@
 # 《南华里七号》（Project Nanhua-07）开发与资产规范
 
+本文保留第一章的坐标、建模和导出约定。当前可玩构建已经扩展为三章、22 条线索和三种结局，完整产品范围以 [docs/PRD.md](docs/PRD.md) 与 [README.md](README.md) 为准。
+
 ## 1. 工程目录结构
 ```
 nanhua-07/
 ├── BUILD_SPEC.md
 ├── README.md
+├── CHANGELOG.md
+├── LICENSE
+├── assets/
+│   ├── logo.svg                        # README 标志
+│   └── screenshots/                    # 实机截图的 README 副本
 ├── docs/
-│   └── 01-剧本与3D资产清单.md          # Gemini 生成的完整剧本与资产清单
+│   ├── PRD.md                          # 与当前工程对齐的产品需求文档
+│   ├── 01-剧本与3D资产清单.md          # 第一章剧本与资产设计稿
+│   ├── 02-完整版三章剧本与NPC怪物设计.md
+│   └── acceptance.txt                  # 无界面验收记录
 ├── assets_src/
 │   ├── build_props.py                  # Blender 5.0.1 核心民俗与旧楼道具建模脚本
 │   ├── build_architecture.py           # Blender 5.0.1 建筑氛围件与材质贴图生成脚本
+│   ├── build_v2_assets.py              # 三章新增模型
 │   ├── render_preview.py               # Blender 资产总览图渲染脚本
-│   └── assets_preview.png              # 全部核心资产总览预览图（用于肉眼验收）
+│   └── assets_preview.png              # 第一章资产总览预览图
 └── game/                               # Godot 4.6 项目根目录
     ├── project.godot
     ├── assets/
-    │   ├── models/                     # Blender 导出的 .glb 资产（全部带纹理与 PBR 材质）
-    │   ├── textures/                   # 建筑表面 PBR 贴图（水磨石、剥落墙皮、旧红漆木、潮湿水泥等）
+    │   ├── models/                     # 29 个带纹理与 PBR 材质的 .glb
+    │   ├── textures/                   # 建筑表面 PBR 贴图（水磨石、剥落墙皮、旧木地板、潮湿砖）
     │   ├── audio/                      # 程序化生成的 .wav 环境与交互音效
-    │   └── fonts/                      # 本地拷贝的系统真实中文字体（保证中文 UI 绝不乱码）
-    ├── scenes/                         # 主菜单、第一章主场景、交互 UI、结局画面
-    └── scripts/                        # GDScript 游戏逻辑、玩家控制、交互、线索笔记、3大机关与双结局
+    │   ├── voice/                      # 公开版电台提示音 broadcast / tape / sos
+    │   └── ui_theme.tres               # 全局 Theme，字体由 theme.gd 选择系统中文字体
+    ├── scenes/                         # MainMenu 与 Chapter01–Chapter03
+    └── scripts/                        # 关卡、玩家、追逐、存档、结局与回归脚本
 ```
 
 ## 2. 统一坐标与单位体系（与《01-剧本与3D资产清单.md》一致）
@@ -50,10 +62,11 @@ nanhua-07/
 - 模型原点：落地道具原点放在底面中心 `(0, 0, 0)`，挂壁/吊灯原点放在安装面中心，方便 Godot 4 精确摆放。
 
 ## 4. 中文字体与 Godot 4.6 规范
-- 项目已将 macOS 系统自带中文字体拷贝至 `game/assets/fonts/`（详见该目录实际文件），必须在 Godot `Theme` 中设为全局默认字体，保证菜单、准星提示、线索弹窗、笔记本、独白字幕和结局画面全部清晰无乱码。
-- Godot 版本：4.6（`config/features=PackedStringArray("4.6", "Forward Plus")` 或兼容渲染器）。
+- 公开版不捆绑字体文件，也不再保留 `game/assets/fonts/`。`game/scripts/theme.gd` 使用 SystemFont，按 `PingFang SC`、`Microsoft YaHei`、`Noto Sans CJK SC`、`WenQuanYi Micro Hei` 的顺序选用系统中文字体，保证菜单、准星提示、线索弹窗、笔记本、独白字幕和结局画面可读。
+- Godot 版本：4.6（`config/features=PackedStringArray("4.6", "Forward Plus")`）。
 - 人物关系统一：统一使用「周默是陈伯远的远房表侄，称陈伯远为表舅」。
-- 验收标准：
-  1. `Godot --headless --path game --import` 0 报错；
-  2. 加载主菜单与主游戏场景 0 GDScript 语法/类型/资源缺失错误；
-  3. 4 空间贯通、8 线索完整可查、3 民俗机关完整可解、2 结局（《潮落归港》与《灯花不落》）均可触发。
+- 第一章坐标验收仍按本文第 2 节执行。全作验收改为：
+  1. `Godot --headless --path game --import` 完成导入；
+  2. 加载主菜单与三章场景时无 GDScript 语法错误、无资源缺失；
+  3. `godot --headless --path game --script res://scripts/headless_check.gd` 达到 970 项检查、0 失败；
+  4. 三章可贯通，22 条线索可收录，三种结局《潮落归港》《替身借命》《灯花不落》均可触发。
