@@ -1,0 +1,8 @@
+[gd_resource type="Theme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/theme.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+default_font_size = 19
+Label/constants/line_spacing = 5

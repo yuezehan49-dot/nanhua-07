@@ -1,0 +1,14 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+{ "glb": 29, "wav": 20, "ttc": 0, "png": 12 }
+Loaded 87 resources, checked meshes, fonts and PCM.
+Walked both flights of stairs.
+Chapter 1: NPCs, 10 clues, 3 locks, blackout, gate, ladder
+AI: patrol, sound alert, chase, search, hide, capture, respawn, paper, seal, lure
+Chapter 2: loop, fuses, 98.4 MHz, incense and key
+Ending 潮落归港
+Three chapters completed, testing menu and alternate endings.
+Ending 替身借命
+Ending 灯花不落
+Ending 灯花不落
+Nanhua-07   970 checks   0 failures

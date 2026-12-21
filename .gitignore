@@ -1,0 +1,5 @@
+game/.godot/
+.DS_Store
+__pycache__/
+assets_src/baked/
+*.log

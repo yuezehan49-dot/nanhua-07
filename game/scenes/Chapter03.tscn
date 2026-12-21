@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/late_level.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/sound.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/story.gd" id="4"]
+[ext_resource type="Theme" path="res://assets/ui_theme.tres" id="5"]
+
+[node name="Chapter03" type="Node3D"]
+
+[node name="Nanhua" type="Node3D" parent="."]
+script = ExtResource("1")
+chapter = 3
+
+[node name="ZhouMo" type="CharacterBody3D" parent="."]
+script = ExtResource("2")
+
+[node name="Sound" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+
+[node name="Interface" type="Control" parent="Canvas"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("5")
+script = ExtResource("4")
+
